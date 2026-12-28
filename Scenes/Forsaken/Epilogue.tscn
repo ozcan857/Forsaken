@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Epilogue.gd" id="epilogue"]
+
+[node name="Epilogue" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024,0.086,0.141,1)
+script = ExtResource("epilogue")
+
+[node name="Skip" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -134.0
+offset_right = -14.0
+offset_top = 3.0
+offset_bottom = 35.0
+flat = true
+text = "Atla   ›"

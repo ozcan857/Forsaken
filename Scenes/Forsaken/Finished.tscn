@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ForsakenFinished.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/Quay.gd" id="2"]
+[ext_resource type="Script" path="res://Scripts/Driftwood.gd" id="3"]
+
+[node name="Finished" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Sea" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04,0.11,0.15,1)
+
+[node name="Quay" type="Control" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture_filter = 1
+script = ExtResource("2")
+
+
+[node name="Actions" type="VBoxContainer" parent="Quay"]
+visible = false
