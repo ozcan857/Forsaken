@@ -12,7 +12,7 @@ Forsaken, klavyeyle oynanan tek oyunculu bir 2B platform oyunudur. Kırk üç g�
 
 ## Oynanış
 
-Her bölümde sağdaki kapıya ulaş. Sikkeleri toplayarak kıyı fenerlerini yak. Bir bölümde kaç sikke topladığın puanını belirler. O bölümün fenerini yakmak için tek sikkeyle çıkışa ulaşman yeterli. Dört fenerin durumu hikâyenin sonunu değiştirir.
+Her bölümde sağdaki kapıya ulaş. Sikkeleri toplayarak kıyı fenerlerini yak. Bir bölümde kaç sikke topladığın puanını belirler. O bölümün fenerini yakmak için tek sikkeyle çıkışa ulaşman yeterli. Fenerler, hangi kıyılardan sikkeyle ayrıldığını gösterir.
 
 ## Kontroller
 
@@ -69,7 +69,7 @@ Oyun Godot 4.7.2 Standard ve GDScript ile geliştirildi. HTML5 sürümü masaüs
 
 - Başlangıç projesi [Games2Play Studios 2D Platformer Starter Kit](https://godotengine.org/asset-library/asset/2201). Temel karakter kontrolü, sahne ve puan yapısı bu kitten uyarlandı. Leon Oscar Kidando adına düzenlenmiş [MIT bildirimi](LICENSE) korunmuştur. Kitin kendi kaynak listesinde [Kenney](https://kenney.nl/) ve Gdfxr yer alır.
 - Özcan Atiş, Gelgit hikâyesinin yönünü, karakter seçimini, bölüm akışını ve oynanış revizyonlarını belirledi. Codex kodlama, görsel düzenleme, sahne tasarımı, test ve belgelemede kullanıldı. Aaron atlasının hazırlanmasında OpenAI görsel üretim aracı kullanıldı.
-- Dört kıyı, fenerlere bağlı sonlar, Türkçe ve İngilizce arayüz, kano, tuzaklar ve sinematikler Forsaken çalışmasına aittir. Açılış OGV video, bölüm geçişleri ve kapanış Godot sahneleridir.
+- Dört kıyı, Sisli Kıyı finali, Türkçe ve İngilizce arayüz, kano, tuzaklar ve sinematikler Forsaken çalışmasına aittir. Açılış OGV video, bölüm geçişleri ve kapanış Godot sahneleridir.
 - [Ses tasarımı ve araçlar](SES_KREDILERI.md). Oyun motoru [Godot](https://godotengine.org/license/).
 
 Kitin MIT lisansı projeye özel görsel, video ve sesleri kapsamaz. Eskizler Özcan Atiş’e aittir. Görselleştirmede Image 2.6 Sunburst, ses efektlerinde Gemini Neon kullanıldı. [Üretim araçları, dış kaynaklar ve lisanslar](KREDILER.md).
