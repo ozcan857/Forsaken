@@ -369,7 +369,7 @@ text = "Bölümü yeniden başlat"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
 theme_override_font_sizes/font_size = 16
-text = "ESC · Devam et"
+text = "ESC    Devam et"
 horizontal_alignment = 1
 
 [node name="ForsakenBackground" type="CanvasLayer" parent="." unique_id=1218385522]
