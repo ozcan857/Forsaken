@@ -13,7 +13,7 @@ func _ready():
 		counter = $CoinCounter
 		var section = get_node("SectionLabel")
 		var stage := int(get_tree().current_scene.get("level_number"))
-		section.text = "%d / 4   ·   %s" % [stage,tr(GameManager.ROUTE[stage-1])]
+		section.text = "%d / 4    %s" % [stage,tr(GameManager.ROUTE[stage-1])]
 		stage_name=section.text
 		section.offset_left=-210
 		section.offset_right=210
@@ -139,7 +139,7 @@ func _ready():
 		if text == "Devam et": button.pressed.connect(toggle_pause)
 		else: button.pressed.connect(restart_level)
 	var hint := Label.new()
-	hint.text = "ESC · Devam et"
+	hint.text = "ESC    Devam et"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size",16)
 	hint.add_theme_color_override("font_color",ivory)

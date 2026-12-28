@@ -58,7 +58,7 @@ func _process(delta):
 	elif x>=1670 and x<2080:
 		info=tr("O ses… Duvarların ardından geliyor.")
 	elif warning_time>0 and x<2690:
-		info=tr("Kayıt noktası   ·   Tapınağın kalbi")
+		info=tr("Kayıt noktası    Tapınağın kalbi")
 	elif x>=2490 and x<3110 and not second:
 		info=tr("Dikenlerin ardındaki taşı etkinleştir.")
 	elif x>2790 and x<4040:

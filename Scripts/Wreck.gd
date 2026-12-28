@@ -28,7 +28,7 @@ func _process(delta):
 	warning_time=maxf(0,warning_time-delta)
 	var info=""
 	if warning_time>0:
-		info=tr("Kayıt noktası   ·   Kayıp gemi")
+		info=tr("Kayıt noktası    Kayıp gemi")
 	elif x<690 and clock<7:
 		info=tr("Sal yükselirken karşıya atla.")
 	elif x>1320 and x<2480:
