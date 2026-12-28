@@ -1,6 +1,6 @@
 # Forsaken
 
-[Tarayıcıda oyna](https://ozcan857.itch.io/forsaken) · [PFG Platform Games Jam](https://itch.io/jam/pfg-platform-games/rate/5812299) · [Kontroller](#kontroller) · [Kurulum](#kurulum-ve-çalıştırma)
+[Tarayıcıda oyna](https://ozcan857.itch.io/forsaken)  [PFG Platform Games Jam](https://itch.io/jam/pfg-platform-games/rate/5812299)  [Kontroller](#kontroller)  [Kurulum](#kurulum-ve-çalıştırma)
 
 ## Proje hakkında
 
