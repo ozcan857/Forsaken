@@ -6,7 +6,7 @@
 
 Forsaken, klavyeyle oynanan tek oyunculu bir 2B platform oyunudur. Kırk üç gün sonra limana dönen Aaron, insanların kaybolduğunu fark eder. Kumdaki ayak izlerinin hepsi denize uzanır. Bir gemi çanı duyunca izleri takip eder.
 
-**Özcan Atiş** · Oyun İçin Programlama · Godot 4.7.2 Standard · GDScript · Türkçe / English
+**Özcan Atiş** /// Oyun İçin Programlama /// Godot 4.7.2 Standard /// GDScript /// Türkçe / English
 
 ![Sisli Liman’da ilk iskele ve karşı kıyı](docs/oyun/01-liman.png)
 
