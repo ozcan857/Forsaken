@@ -1,0 +1,452 @@
+[gd_scene format=4 uid="uid://bgf2jq236wpv8"]
+
+[ext_resource type="PackedScene" uid="uid://cyti38f0lagf2" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="1_oqkjg"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Level_02.tscn" id="2_0ac5u"]
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="2_pay8t"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="3_rrh80"]
+[ext_resource type="Script" uid="uid://c1g3xteo67uj4" path="res://Scripts/ForsakenUI.gd" id="6_66mfc"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="7_j7jun"]
+[ext_resource type="Texture2D" uid="uid://sybtb6fek83h" path="res://Assets/Forsaken/coast_tileset.png" id="9_ailna"]
+[ext_resource type="Texture2D" uid="uid://dmshnnqd4aap3" path="res://Assets/Forsaken/coin.png" id="13_lg4gj"]
+[ext_resource type="Texture2D" uid="uid://jitfy2fkxy" path="res://Assets/Forsaken/harbor.png" id="15_rqrja"]
+[ext_resource type="Script" uid="uid://cgghqkwhhfkjm" path="res://Scripts/ForsakenLevel.gd" id="99_style"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Octopus.tscn" id="100_forsaken_enemy"]
+[ext_resource type="TileSet" path="res://Assets/Forsaken/SeaSurface.tres" id="101_sea_surface"]
+
+[ext_resource type="Script" path="res://Scripts/HarborSky.gd" id="sky"]
+[ext_resource type="Script" path="res://Scripts/HarborWalk.gd" id="walk"]
+[ext_resource type="Script" path="res://Scripts/Tracks.gd" id="marks"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lyvxn"]
+texture = ExtResource("9_ailna")
+texture_region_size = Vector2i(64, 64)
+1:1/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, -12, -32, -12)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+0:1/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_gwpd3"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lyvxn")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8t28"]
+texture = ExtResource("9_ailna")
+texture_region_size = Vector2i(64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 0, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-27, -10, -5, 25, -20, 29)
+3:1/0/physics_layer_0/polygon_1/points = PackedVector2Array(1, -29, 12, 30, -12, 30)
+3:1/0/physics_layer_0/polygon_2/points = PackedVector2Array(26, -1, 17, 30, 4, 28)
+
+[sub_resource type="TileSet" id="TileSet_y4bs4"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_u8t28")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rng7"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.07058824, 0.15294118, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.6, 0.60784316, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nejni"]
+bg_color = Color(0.1254902, 0.2627451, 0.29411766, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.6, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cue0c"]
+bg_color = Color(0.19607843, 0.39215687, 0.41568628, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.6, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ylor"]
+bg_color = Color(0.07058824, 0.15294118, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.6, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxpwa"]
+bg_color = Color(0.19607843, 0.39215687, 0.41568628, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39607844, 0.6, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8uat"]
+size = Vector2(5500, 200)
+
+[sub_resource type="RectangleShape2D" id="Border"]
+size = Vector2(64, 1400)
+
+[node name="Level_01" type="Node2D" unique_id=250055998]
+script = ExtResource("99_style")
+scene_baked = true
+
+[node name="LevelFinishDoor" parent="." unique_id=1298159857 instance=ExtResource("1_oqkjg")]
+z_index = 1
+position = Vector2(4496, 336)
+next_scene = ExtResource("2_0ac5u")
+
+[node name="Player" parent="." unique_id=382966345 instance=ExtResource("2_pay8t")]
+z_index = 1
+position = Vector2(155, 447)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=196397238]
+position = Vector2(138, -95)
+limit_left = 0
+limit_top = 0
+limit_right = 4608
+limit_bottom = 648
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Coins" type="Node2D" parent="." unique_id=256775902]
+
+[node name="Coin" parent="Coins" unique_id=881854544 instance=ExtResource("3_rrh80")]
+position = Vector2(362, 401)
+
+[node name="Coin2" parent="Coins" unique_id=60982645 instance=ExtResource("3_rrh80")]
+position = Vector2(553, 330)
+
+[node name="Coin3" parent="Coins" unique_id=719432125 instance=ExtResource("3_rrh80")]
+position = Vector2(624, 295)
+
+[node name="Coin4" parent="Coins" unique_id=157485813 instance=ExtResource("3_rrh80")]
+position = Vector2(705, 317)
+
+[node name="Coin5" parent="Coins" unique_id=994009661 instance=ExtResource("3_rrh80")]
+position = Vector2(863, 401)
+
+[node name="Coin6" parent="Coins" unique_id=3149728 instance=ExtResource("3_rrh80")]
+position = Vector2(1276, 337)
+
+[node name="Coin12" parent="Coins" unique_id=1764080872 instance=ExtResource("3_rrh80")]
+position = Vector2(1360, 297)
+
+[node name="Coin7" parent="Coins" unique_id=170029159 instance=ExtResource("3_rrh80")]
+position = Vector2(1470, 333)
+
+[node name="Coin8" parent="Coins" unique_id=709127361 instance=ExtResource("3_rrh80")]
+position = Vector2(1685, 244)
+
+[node name="Coin9" parent="Coins" unique_id=245824298 instance=ExtResource("3_rrh80")]
+position = Vector2(1860, 272)
+
+[node name="Coin10" parent="Coins" unique_id=1211586229 instance=ExtResource("3_rrh80")]
+position = Vector2(2136, 204)
+
+[node name="Coin11" parent="Coins" unique_id=540042832 instance=ExtResource("3_rrh80")]
+position = Vector2(2230, 204)
+
+[node name="Coin13" parent="Coins" unique_id=421075547 instance=ExtResource("3_rrh80")]
+position = Vector2(2520, 182)
+
+[node name="Coin14" parent="Coins" unique_id=702090555 instance=ExtResource("3_rrh80")]
+position = Vector2(2288, 401)
+
+[node name="CoinAdded4" parent="Coins" unique_id=1813978335 instance=ExtResource("3_rrh80")]
+position = Vector2(2585, 311)
+
+[node name="CoinAdded5" parent="Coins" unique_id=2089654194 instance=ExtResource("3_rrh80")]
+position = Vector2(2900, 316)
+
+[node name="CoinAdded6" parent="Coins" unique_id=404009905 instance=ExtResource("3_rrh80")]
+position = Vector2(3010, 284)
+
+[node name="CoinAdded7" parent="Coins" unique_id=2124783291 instance=ExtResource("3_rrh80")]
+position = Vector2(3240, 336)
+
+[node name="CoinAdded8" parent="Coins" unique_id=1164380679 instance=ExtResource("3_rrh80")]
+position = Vector2(3480, 319)
+
+[node name="CoinAdded9" parent="Coins" unique_id=887548730 instance=ExtResource("3_rrh80")]
+position = Vector2(4080, 282)
+
+[node name="Level" type="Node2D" parent="." unique_id=1790261152]
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=392685192]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD+/wcAAAACAAAAAAD//wcAAAACAAAAAAAAAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAALAAcAAAAAAAAAAAALAAgAAAABAAAAAAALAAkAAAABAAAAAAALAAoAAAABAAAAAAALAAsAAAABAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAABAAAAAAAMAAkAAAABAAAAAAAMAAoAAAABAAAAAAAMAAsAAAABAAAAAAANAAcAAAAAAAAAAAANAAgAAAABAAAAAAANAAkAAAABAAAAAAANAAoAAAABAAAAAAANAAsAAAABAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAABAAAAAAAOAAkAAAABAAAAAAAOAAoAAAABAAAAAAAOAAsAAAABAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAABAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAAAAAAPAAsAAAABAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAABAAAAAAAQAAkAAAABAAAAAAAQAAoAAAABAAAAAAAQAAsAAAABAAAAAAARAAcAAAAAAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAAAAAARAAsAAAABAAAAAAASAAcAAAAAAAAAAAASAAgAAAABAAAAAAASAAkAAAABAAAAAAASAAoAAAABAAAAAAASAAsAAAABAAAAAAATAAcAAAAAAAAAAAATAAgAAAABAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAAAAAATAAsAAAABAAAAAAAWAAYAAAACAAAAAAAXAAYAAAACAAAAAAAYAAYAAAACAAAAAAAZAAYAAAACAAAAAAAcAAUAAAACAAAAAAAdAAUAAAACAAAAAAAeAAUAAAACAAAAAAAfAAUAAAACAAAAAAAhAAQAAAACAAAAAAAiAAQAAAACAAAAAAAjAAQAAAACAAAAAAAmAAQAAAACAAAAAAAnAAQAAAACAAAAAAAoAAQAAAACAAAAAAAiAAcAAAAAAAAAAAAiAAgAAAABAAAAAAAiAAkAAAABAAAAAAAiAAoAAAABAAAAAAAiAAsAAAABAAAAAAAjAAcAAAAAAAAAAAAjAAgAAAABAAAAAAAjAAkAAAABAAAAAAAjAAoAAAABAAAAAAAjAAsAAAABAAAAAAAkAAcAAAAAAAAAAAAkAAgAAAABAAAAAAAkAAkAAAABAAAAAAAkAAoAAAABAAAAAAAkAAsAAAABAAAAAAAlAAcAAAAAAAAAAAAlAAgAAAABAAAAAAAlAAkAAAABAAAAAAAlAAoAAAABAAAAAAAlAAsAAAABAAAAAAAmAAcAAAAAAAAAAAAmAAgAAAABAAAAAAAmAAkAAAABAAAAAAAmAAoAAAABAAAAAAAmAAsAAAABAAAAAAAnAAcAAAAAAAAAAAAnAAgAAAABAAAAAAAnAAkAAAABAAAAAAAnAAoAAAABAAAAAAAnAAsAAAABAAAAAAAoAAcAAAAAAAAAAAAoAAgAAAABAAAAAAAoAAkAAAABAAAAAAAoAAoAAAABAAAAAAAoAAsAAAABAAAAAAApAAcAAAAAAAAAAAApAAgAAAABAAAAAAApAAkAAAABAAAAAAApAAoAAAABAAAAAAApAAsAAAABAAAAAAAqAAcAAAAAAAAAAAAqAAgAAAABAAAAAAAqAAkAAAABAAAAAAAqAAoAAAABAAAAAAAqAAsAAAABAAAAAAArAAcAAAAAAAAAAAArAAgAAAABAAAAAAArAAkAAAABAAAAAAArAAoAAAABAAAAAAArAAsAAAABAAAAAAAsAAcAAAAAAAAAAAAsAAgAAAABAAAAAAAsAAkAAAABAAAAAAAsAAoAAAABAAAAAAAsAAsAAAABAAAAAAAwAAYAAAACAAAAAAAxAAYAAAACAAAAAAAyAAYAAAACAAAAAAAzAAYAAAACAAAAAAA2AAcAAAAAAAAAAAA2AAgAAAABAAAAAAA2AAkAAAABAAAAAAA2AAoAAAABAAAAAAA2AAsAAAABAAAAAAA3AAcAAAAAAAAAAAA3AAgAAAABAAAAAAA3AAkAAAABAAAAAAA3AAoAAAABAAAAAAA3AAsAAAABAAAAAAA4AAcAAAAAAAAAAAA4AAgAAAABAAAAAAA4AAkAAAABAAAAAAA4AAoAAAABAAAAAAA4AAsAAAABAAAAAAA5AAcAAAAAAAAAAAA5AAgAAAABAAAAAAA5AAkAAAABAAAAAAA5AAoAAAABAAAAAAA5AAsAAAABAAAAAAA6AAcAAAAAAAAAAAA6AAgAAAABAAAAAAA6AAkAAAABAAAAAAA6AAoAAAABAAAAAAA6AAsAAAABAAAAAAA7AAcAAAAAAAAAAAA7AAgAAAABAAAAAAA7AAkAAAABAAAAAAA7AAoAAAABAAAAAAA7AAsAAAABAAAAAAA8AAcAAAAAAAAAAAA8AAgAAAABAAAAAAA8AAkAAAABAAAAAAA8AAoAAAABAAAAAAA8AAsAAAABAAAAAAA9AAcAAAAAAAAAAAA9AAgAAAABAAAAAAA9AAkAAAABAAAAAAA9AAoAAAABAAAAAAA9AAsAAAABAAAAAAA+AAcAAAAAAAAAAAA+AAgAAAABAAAAAAA+AAkAAAABAAAAAAA+AAoAAAABAAAAAAA+AAsAAAABAAAAAABBAAYAAAAAAAAAAABBAAcAAAABAAAAAABBAAgAAAABAAAAAABBAAkAAAABAAAAAABBAAoAAAABAAAAAABBAAsAAAABAAAAAABCAAYAAAAAAAAAAABCAAcAAAABAAAAAABCAAgAAAABAAAAAABCAAkAAAABAAAAAABCAAoAAAABAAAAAABCAAsAAAABAAAAAABDAAYAAAAAAAAAAABDAAcAAAABAAAAAABDAAgAAAABAAAAAABDAAkAAAABAAAAAABDAAoAAAABAAAAAABDAAsAAAABAAAAAABEAAYAAAAAAAAAAABEAAcAAAABAAAAAABEAAgAAAABAAAAAABEAAkAAAABAAAAAABEAAoAAAABAAAAAABEAAsAAAABAAAAAABFAAYAAAAAAAAAAABFAAcAAAABAAAAAABFAAgAAAABAAAAAABFAAkAAAABAAAAAABFAAoAAAABAAAAAABFAAsAAAABAAAAAABGAAYAAAAAAAAAAABGAAcAAAABAAAAAABGAAgAAAABAAAAAABGAAkAAAABAAAAAABGAAoAAAABAAAAAABGAAsAAAABAAAAAABHAAYAAAAAAAAAAABHAAcAAAABAAAAAABHAAgAAAABAAAAAABHAAkAAAABAAAAAABHAAoAAAABAAAAAABHAAsAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_gwpd3")
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=308352179 groups=["Traps"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAoAAYAAAADAAEAAAA=")
+tile_set = SubResource("TileSet_y4bs4")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=1591847469]
+unique_name_in_owner = true
+position = Vector2(155, 447)
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1062757528]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=1889427194]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_66mfc")
+metadata/_edit_lock_ = true
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=1852598412]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=514864551]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("7_j7jun")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=164155028]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="CoinIcon" type="TextureRect" parent="UserInterface/GameUI" unique_id=2050381683]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 88.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("13_lg4gj")
+expand_mode = 1
+
+[node name="CoinCounter" type="Label" parent="UserInterface/GameUI" unique_id=1855768723]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 25.0
+offset_right = 90.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="SectionLabel" type="Label" parent="UserInterface/GameUI" unique_id=571693794]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 28.0
+offset_right = 150.0
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 24
+text = "BÖLÜM 1 / 4"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="UserInterface/GameUI" unique_id=807955822]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 32
+text = "Ⅱ"
+flat = true
+
+[node name="PauseShade" type="ColorRect" parent="UserInterface/GameUI" unique_id=1095429706]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.06, 0.09, 0.68)
+
+[node name="PauseMenu" type="PanelContainer" parent="UserInterface/GameUI" unique_id=1439562638]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -155.0
+offset_right = 250.0
+offset_bottom = 155.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rng7")
+
+[node name="@VBoxContainer@2" type="VBoxContainer" parent="UserInterface/GameUI/PauseMenu" unique_id=953397643]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="@Label@3" type="Label" parent="UserInterface/GameUI/PauseMenu/@VBoxContainer@2" unique_id=186087737]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 30
+text = "DURAKLATILDI"
+horizontal_alignment = 1
+
+[node name="@Button@4" type="Button" parent="UserInterface/GameUI/PauseMenu/@VBoxContainer@2" unique_id=1257490845]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_nejni")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cue0c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cue0c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cue0c")
+text = "Devam et"
+
+[node name="@Button@5" type="Button" parent="UserInterface/GameUI/PauseMenu/@VBoxContainer@2" unique_id=1193095083]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_7ylor")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uxpwa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uxpwa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_uxpwa")
+text = "Bölümü yeniden başlat"
+
+[node name="@Label@6" type="Label" parent="UserInterface/GameUI/PauseMenu/@VBoxContainer@2" unique_id=1633187223]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9137255, 0.79607844, 1)
+theme_override_font_sizes/font_size = 16
+text = "ESC · Devam et"
+horizontal_alignment = 1
+
+[node name="ForsakenBackground" type="CanvasLayer" parent="." unique_id=1218385522]
+layer = -100
+
+[node name="Harbor" type="TextureRect" parent="ForsakenBackground" unique_id=1665546970]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("15_rqrja")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TidalSky" type="Control" parent="ForsakenBackground/Harbor"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("sky")
+
+[node name="Foreshore" type="Control" parent="."]
+offset_right = 4608.0
+offset_bottom = 720.0
+z_index = -1
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("walk")
+
+[node name="Sea" type="Node2D" parent="." unique_id=272208032]
+z_index = -3
+position = Vector2(0, -64)
+modulate = Color(0.64, 0.85, 1, 1)
+
+[node name="@Polygon2D@8" type="Polygon2D" parent="Sea" unique_id=565439058]
+color = Color(0.045, 0.139, 0.192, 1)
+polygon = PackedVector2Array(-64, 664, 5300, 664, 5300, 1100, -64, 1100)
+
+[node name="SeaSurface" type="TileMapLayer" parent="Sea" unique_id=935517396]
+position = Vector2(0, 600)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAdAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAmAAAAAAAAAAAAAAAnAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAApAAAAAAAAAAAAAAAqAAAAAAAAAAAAAAArAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAtAAAAAAAAAAAAAAAuAAAAAAAAAAAAAAAvAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAxAAAAAAAAAAAAAAAyAAAAAAAAAAAAAAAzAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA1AAAAAAAAAAAAAAA2AAAAAAAAAAAAAAA3AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA5AAAAAAAAAAAAAAA6AAAAAAAAAAAAAAA7AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA9AAAAAAAAAAAAAAA+AAAAAAAAAAAAAAA/AAAAAAAAAAAAAABAAAAAAAAAAAAAAABBAAAAAAAAAAAAAABCAAAAAAAAAAAAAABDAAAAAAAAAAAAAABEAAAAAAAAAAAAAABFAAAAAAAAAAAAAABGAAAAAAAAAAAAAABHAAAAAAAAAAAAAABIAAAAAAAAAAAAAABJAAAAAAAAAAAAAABKAAAAAAAAAAAAAABLAAAAAAAAAAAAAABMAAAAAAAAAAAAAABNAAAAAAAAAAAAAABOAAAAAAAAAAAAAABPAAAAAAAAAAAAAABQAAAAAAAAAAAAAABRAAAAAAAAAAAAAABSAAAAAAAAAAAAAAA=")
+tile_set = ExtResource("101_sea_surface")
+collision_enabled = false
+navigation_enabled = false
+
+[node name="@Area2D@94" type="Area2D" parent="." unique_id=145412900]
+position = Vector2(2600, 648)
+collision_layer = 0
+metadata/water_hazard = true
+
+[node name="@CollisionShape2D@93" type="CollisionShape2D" parent="@Area2D@94" unique_id=1593510029]
+shape = SubResource("RectangleShape2D_p8uat")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1732407655]
+
+[node name="Octopus" parent="Enemies" unique_id=1336796902 instance=ExtResource("100_forsaken_enemy")]
+position = Vector2(3760, 445)
+patrol_distance = 100.0
+speed = 82.0
+start_direction = -1
+
+[node name="Octopus" parent="." unique_id=1326216930 instance=ExtResource("100_forsaken_enemy")]
+position = Vector2(1070, 445)
+patrol_distance = 72.0
+speed = 61.0
+
+
+[node name="QuayEnds" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="QuayEnds"]
+position = Vector2(-32, 200)
+shape = SubResource("Border")
+
+[node name="Right" type="CollisionShape2D" parent="QuayEnds"]
+position = Vector2(4640, 200)
+shape = SubResource("Border")
+
+[node name="SaltPrints" type="Node2D" parent="."]
+script = ExtResource("marks")
